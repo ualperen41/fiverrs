@@ -1,3 +1,4 @@
+import type {} from "../types/express.js";
 import type { Request, Response, NextFunction } from "express";
 import { Forbidden } from "../utils/error.js";
 import jwt from "jsonwebtoken";

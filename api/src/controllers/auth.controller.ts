@@ -1,3 +1,4 @@
+import type {} from "../types/express.js";
 import type { NextFunction, Request, Response } from "express";
 import bcrypt from "bcrypt";
 import User from "../models/user.model.js";

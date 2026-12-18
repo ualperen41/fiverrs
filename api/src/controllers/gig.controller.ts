@@ -1,3 +1,4 @@
+import type {} from "../types/express.js";
 import type { NextFunction, Request, Response } from "express";
 import { Forbidden, NotFound } from "../utils/error.js";
 import type { Filters, ImageFiles, Query } from "../types/index.js";

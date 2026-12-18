@@ -1,3 +1,4 @@
+import type {} from "./types/express.js";
 import mongoose from "mongoose";
 import { config } from "./config/enviroment.js";
 import express from "express";
