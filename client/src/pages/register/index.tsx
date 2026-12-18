@@ -1,4 +1,4 @@
-import { useState, type FC } from "react";
+import { useState, type FC, type FormEvent } from "react";
 import Field from "../../components/form/Field";
 import { Link } from "react-router-dom";
 import Toggle from "../../components/form/Toggle";
@@ -8,11 +8,11 @@ import { useRegister } from "../../service/auth";
 const Register: FC = () => {
   const [isSeller, setIsSeller] = useState(false);
   const { mutate, isPending } = useRegister();
-  const handlesubmit = (e: SubmitEvent<HTMLFormElement>) => {
+  const handlesubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     // bir formdata örneği olultur
-    const formData = new FormData(e.target);
+    const formData = new FormData(e.currentTarget);
 
     // bütün inputlardaki verileri nesne formatında al
     const userData = Object.fromEntries(

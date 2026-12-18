@@ -1,4 +1,4 @@
-import { type FC } from "react";
+import { type FC, type FormEvent } from "react";
 import Field from "../../components/form/Field";
 import { Link } from "react-router-dom";
 import { useLogin } from "../../service/auth";
@@ -6,10 +6,10 @@ import type { LoginData } from "../../types";
 
 const Login: FC = () => {
   const { mutate, isPending } = useLogin();
-  const handlesubmit = (e: SubmitEvent<HTMLFormElement>) => {
+  const handlesubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const formData = new FormData(e.target);
+    const formData = new FormData(e.currentTarget);
 
     const loginData = Object.fromEntries(
       formData.entries(),

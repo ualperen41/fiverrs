@@ -4,7 +4,7 @@ export interface RegisterData {
   profilePicture: File;
   country: string;
   password: string;
-  isSeller: string;
+  isSeller: boolean;
   phone?: string;
   description?: string;
 }

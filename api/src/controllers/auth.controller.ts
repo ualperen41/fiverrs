@@ -67,7 +67,7 @@ const login = catchAsync(
       .cookie("token", token, {
         httpOnly: true,
         secure: isProduction,
-        sameSite: "lax",
+        sameSite: isProduction ? "none" : "lax",
         expires: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
       })
       .json({ message: "Oturumumuz açıldı", user });
@@ -77,7 +77,13 @@ const login = catchAsync(
 const logout = catchAsync(
   async (req: Request, res: Response, next: NextFunction) => {
     // client e yanıt gönder
-    res.clearCookie("token").json({ message: "Oturumumuz kapandı" });
+    res
+      .clearCookie("token", {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax",
+      })
+      .json({ message: "Oturumumuz kapandı" });
   },
 );
 
